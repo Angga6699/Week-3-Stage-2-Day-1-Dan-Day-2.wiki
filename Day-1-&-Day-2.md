@@ -52,5 +52,205 @@
 ![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/15.png)
 
 ### [monitoring]
-### 103.55.37.187 ansible_user=monitor
+### 103.55.37.187 ansible_user=angga
 
+# Membuat FILE Ansible.cfg
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/16.png)
+
+### [defaults]
+### inventory = Inventory
+### private_key_file = angga.pem
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/17.png)
+
+### ansible all-m ping
+
+# Install nginx menggunakan ansible-playbook
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/18.png)
+
+### - hosts: monitoring
+  ### become: yes
+  ### gather_facts: yes
+  ### tasks:
+        ### - name: 'install nginx'
+          ### apt: 
+            ### name:
+             ### - nginx
+            ### state: latest
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/19.png)
+
+### ansible-playbook nginx.yml
+
+## cek pada web browser
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/20.png)
+
+# Install Docker menggunakan ansible-playbook
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/21.png)
+
+### - hosts: monitoring
+  ### become: yes
+  ### gather_facts: yes
+  ### tasks:
+         ### - name: 'update'
+           ### apt:
+            ### update_cache: yes
+
+         ### - name: 'upgrade'
+           ### apt:
+            ### upgrade: dist
+
+
+         ### - name: 'install dependencies'
+           ### apt:
+             ### name:
+             ### - ca-certificates
+             ### - curl
+             ### - gnupg
+             ### - lsb-release
+
+         ### - name: 'add docker gpg key'
+           ### apt_key:
+            ### url: https://download.docker.com/linux/ubuntu/gpg
+
+         ### - name: 'add repository docker'
+           ### apt_repository:
+             ### repo: deb  https://download.docker.com/linux/ubuntu focal stable
+
+         ### - name: 'install docker engine'
+           ### apt: 
+            ### name:
+             ### - docker-ce
+             ### - docker-ce-cli
+             ### - containerd.io
+             ### - docker-compose-plugin
+
+         ### - name: 'update'
+           ### apt:
+            ### update_cache: yes
+
+         ### - name: 'install docker-compose'
+           ### shell: curl -SL https://github.com/docker/compose/releases/download/v2.6.0/docker-compose-linux-x86_64 -o /usr/local/bin/docker-compose
+
+
+         ### - name: 'set permision for docker'
+           ### shell: sudo chmod +x /usr/local/bin/docker-compose
+        
+         ### - name: 'docker without sudo'
+           ### shell: sudo usermod -aG docker angga
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/23.png)
+
+### ansible-playbook --syntax-check docker.yml
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/24.png)
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/25.png)
+
+# cek hasil install docker pada server
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/27.png)
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/28.png)
+
+# Install Appserver dengan Node Exporter , Prometheus dan Grafana
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/29.png)
+
+### global:
+ ### scrape_interval: 10s
+### scrape_configs:
+ ### - job_name: 'prometheus_metrics'
+   ### scrape_interval: 5s
+   ### static_configs:
+     ### - targets: ['103.55.37.187:9090'] #Localhost:port
+ ### - job_name: 'node_exporter_metrics'
+   ### scrape_interval: 5s
+   ### static_configs:  
+     ### - targets: ['103.55.37.187:9100','103.55.37.185:9100'] #Localhost:port
+
+# Membuat ansible-playbook untuk instalasi Node Exporter , Prometheus dan Grafana
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/30.png)
+
+### - hosts: all
+  ### become: yes
+  ### gather_facts: yes
+  ### tasks:
+       ### - name: 'update'
+         ### apt:
+          ### update_cache: yes
+
+       ### - name: 'upgrade'
+         ### apt:
+          ### upgrade: dist
+
+       ### - name: 'Run Node Exporter'
+         ### shell: docker run -d --net="host" --pid="host" -v "/:/host:ro,rslave" --name node_exporter quay.io/prometheus/node-exporter --path.rootfs=/host
+
+### - hosts: monitoring
+  ### tasks:
+        ### - name: 'Make volume folder'
+          ### file:
+           ### path: /home/angga/prometheus
+           ### state: directory
+
+        ### - name: 'Copy Configuration Prometheus'
+          ### copy:
+           ### src: /home/angga/ansibleku/prometheus.yml
+           ### dest: /home/angga/prometheus
+        
+        ### - name: 'install ptyhon docker'
+          ### shell: sudo apt install python3-docker -y
+
+
+        ### - name: 'Login DockerHub'
+          ### docker_login:
+           ### username:
+           ### password: 
+
+        ### - name: 'Pull Prometheus'
+          ### docker_image:
+           ### name: bitnami/prometheus
+           ### source: pull
+           
+
+        ### - name: 'Container Prometheus'
+          ### docker_container:
+           ### name: prometheus
+           ### image: bitnami/prometheus
+           ### ports:
+             ### - 9090:9090
+           ### volumes: /home/angga/prometheus:/etc/prometheus
+
+        ### - name: 'Pull Grafana'
+          ### docker_image:
+           ### name: grafana/grafana    
+           ### source: pull
+
+        ### - name: 'Container Grafana'
+          ### docker_container:
+           ### name: grafana
+           ### image: grafana/grafana
+           ### ports:
+             ### - 3000:3000
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/32.png)
+
+### ansible-playbook monitoring.yml
+
+### kita cek pada docker di server appserver
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/34.png)
+
+### cek juga pada web browser
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/35.png)
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/36.png)
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/37.png)
