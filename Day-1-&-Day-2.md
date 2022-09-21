@@ -254,3 +254,39 @@
 ![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/36.png)
 
 ![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/37.png)
+
+### Masukan username dan password default (admin) / (admin)
+
+### Kemudian buat password baru sesuai keinginan kalian lalu submit
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/38.png)
+
+### "DATA SOURCES"
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/39.png)
+
+### Pilih Prometheus
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/40.png)
+
+### Kemudian pada URL kalian isikan IP dan port dari Prometheus
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/42.png)
+
+### Save & Test
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/43.png)
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/44png)
+
+### Pilih Dashboard Dan Pilih New Dashboard
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/45.png)
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/46.png)
+
+### Disini pilih metric apa yang mau kita monitoring kemudian run queries
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/48.png)
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/50.png)
