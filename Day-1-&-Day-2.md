@@ -161,7 +161,7 @@
 
 ![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/29.png)
 
-### global:
+ global:
  ### scrape_interval: 10s
 ### scrape_configs:
  ### - job_name: 'prometheus_metrics'
@@ -177,67 +177,67 @@
 
 ![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/30.png)
 
-### - hosts: all
-  ### become: yes
-  ### gather_facts: yes
-  ### tasks:
-       ### - name: 'update'
-         ### apt:
-          ### update_cache: yes
+ - hosts: all
+   become: yes
+   gather_facts: yes
+   tasks:
+        - name: 'update'
+          apt:
+           update_cache: yes
 
-       ### - name: 'upgrade'
-         ### apt:
-          ### upgrade: dist
+        - name: 'upgrade'
+          apt:
+           upgrade: dist
 
-       ### - name: 'Run Node Exporter'
-         ### shell: docker run -d --net="host" --pid="host" -v "/:/host:ro,rslave" --name node_exporter quay.io/prometheus/node-exporter --path.rootfs=/host
+        - name: 'Run Node Exporter'
+          shell: docker run -d --net="host" --pid="host" -v "/:/host:ro,rslave" --name node_exporter quay.io/prometheus/node-exporter --path.rootfs=/host
 
-### - hosts: monitoring
-  ### tasks:
-        ### - name: 'Make volume folder'
-          ### file:
-           ### path: /home/angga/prometheus
-           ### state: directory
+ - hosts: monitoring
+   tasks:
+         - name: 'Make volume folder'
+           file:
+            path: /home/angga/prometheus
+            state: directory
 
-        ### - name: 'Copy Configuration Prometheus'
-          ### copy:
-           ### src: /home/angga/ansibleku/prometheus.yml
-           ### dest: /home/angga/prometheus
+         - name: 'Copy Configuration Prometheus'
+           copy:
+            src: /home/angga/ansibleku/prometheus.yml
+            dest: /home/angga/prometheus
         
-        ### - name: 'install ptyhon docker'
-          ### shell: sudo apt install python3-docker -y
+         - name: 'install ptyhon docker'
+           shell: sudo apt install python3-docker -y
 
 
-        ### - name: 'Login DockerHub'
-          ### docker_login:
-           ### username:
-           ### password: 
+         - name: 'Login DockerHub'
+           docker_login:
+            username:
+            password: 
 
-        ### - name: 'Pull Prometheus'
-          ### docker_image:
-           ### name: bitnami/prometheus
-           ### source: pull
+         - name: 'Pull Prometheus'
+           docker_image:
+            name: bitnami/prometheus
+            source: pull
            
 
-        ### - name: 'Container Prometheus'
-          ### docker_container:
-           ### name: prometheus
-           ### image: bitnami/prometheus
-           ### ports:
-             ### - 9090:9090
-           ### volumes: /home/angga/prometheus:/etc/prometheus
+         - name: 'Container Prometheus'
+           docker_container:
+            name: prometheus
+            image: bitnami/prometheus
+            ports:
+              - 9090:9090
+            volumes: /home/angga/prometheus:/etc/prometheus
 
-        ### - name: 'Pull Grafana'
-          ### docker_image:
-           ### name: grafana/grafana    
-           ### source: pull
+         - name: 'Pull Grafana'
+           docker_image:
+            name: grafana/grafana    
+            source: pull
 
-        ### - name: 'Container Grafana'
-          ### docker_container:
-           ### name: grafana
-           ### image: grafana/grafana
-           ### ports:
-             ### - 3000:3000
+         - name: 'Container Grafana'
+           docker_container:
+            name: grafana
+            image: grafana/grafana
+            ports:
+              - 3000:3000
 
 ![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/32.png)
 
