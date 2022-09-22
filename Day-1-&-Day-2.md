@@ -313,4 +313,47 @@
 
 # Masuk Ke Website Cloudflare Atau Login Dan Add Record DNS 
 # Dan Masukan DNS DAN IP SERVER DARI KETIGA
-# Yaitu Node Exportes, Prametheus, Grafana
+# Yaitu Node Exportes, Prometheus, Grafana
+
+### Masuk Ke Direktori /etc/nginx
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/61.png)
+
+### Dan Buat Direktori Untuk File Reverse Proxy
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/62.png)
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/63.png)
+
+# Grafana
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/64.png)
+
+# Node Exportter
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/65.png)
+
+# Prometheus
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/66.png)
+
+# Ketik Perintah cd .. Lalu Enter
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/67.png)
+
+# Masuk Ke Direktori nginx.conf
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/68.png)
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/69.png)
+
+### Cek syntax
+
+### sudo nginx -t
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/70.png)
+
+### sudo systemctl restart nginx
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/71.png)
+
