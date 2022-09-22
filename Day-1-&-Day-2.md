@@ -357,3 +357,104 @@
 
 ![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/71.png)
 
+# Setup SSL dengan CertBot
+
+1.Lakukan instalasi berikut
+
+sudo apt-get install snapd
+sudo snap install core; sudo snap refresh core
+sudo apt-get install certbot python3-certbot-nginx
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/72.png)
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/73.png)
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/74.png)
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/75.png)
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/76.png)
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/77.png)
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/78.png)
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/79.png)
+
+2.Jalankan command ini untuk instalasi certificate secara otomatis
+
+sudo certbot --nginx
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/80.png)
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/81.png)
+
+3.Dicek File Reverse Proxy
+
+
+Grafana
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/82.png)
+
+Node Expotter
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/83.png)
+
+Prometheus
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/84.png)
+
+Dicek Apakah Sudah Menjadi Https???
+
+Node Expotter
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/85.png)
+
+Prometheus
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/86.png)
+
+Grafana
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/87.png)
+
+# Membuat User Dengan Menggunakan Ansible
+
+sudo apt update
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/88.png)
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/89.png)
+
+sudo apt whois
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/90.png)
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/91.png)
+
+mkpasswd --method=sha-512
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/92.png)
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/93.png)
+
+Buat File use.yml Di Direktori ansibelku/file
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/94.png)
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/95.png)
+
+Cek Syntax
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/96.png)
+
+Jalankan File User.yml
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/97.png)
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/98.png)
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/100.png)
+
+Login Dengan Menggunakan User Yang Tadi Dibuat Dengan Menggunakan Ansible
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/99.png)
