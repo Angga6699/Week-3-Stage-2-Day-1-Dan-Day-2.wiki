@@ -290,3 +290,27 @@
 ![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/48.png)
 
 ![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/50.png)
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/51.png)
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/52.png)
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/53.png)
+
+# Mengganti Tampilan Dashboard
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/54.png)
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/55.png)
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/56.png)
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/59.png)
+
+# Reverse Proxy untuk Monitoring
+
+![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/60.png)
+
+# Masuk Ke Website Cloudflare Atau Login Dan Add Record DNS 
+# Dan Masukan DNS DAN IP SERVER DARI KETIGA
+# Yaitu Node Exportes, Prametheus, Grafana
