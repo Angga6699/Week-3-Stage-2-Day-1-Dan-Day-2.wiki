@@ -64,7 +64,7 @@
 
 ![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/17.png)
 
-### ansible all-m ping
+### ansible all -m ping
 
 # Install nginx menggunakan ansible-playbook
 
