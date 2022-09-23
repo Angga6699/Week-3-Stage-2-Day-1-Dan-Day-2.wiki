@@ -70,15 +70,15 @@
 
 ![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/18.png)
 
-### - hosts: monitoring
-  ### become: yes
-  ### gather_facts: yes
-  ### tasks:
-        ### - name: 'install nginx'
-          ### apt: 
-            ### name:
-             ### - nginx
-            ### state: latest
+- hosts: monitoring
+  become: yes
+  gather_facts: yes
+  tasks:
+        - name: 'install nginx'
+          apt: 
+            name:
+             - nginx
+            state: latest
 
 ![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/19.png)
 
@@ -92,56 +92,56 @@
 
 ![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/21.png)
 
-### - hosts: monitoring
-  ### become: yes
-  ### gather_facts: yes
-  ### tasks:
-         ### - name: 'update'
-           ### apt:
-            ### update_cache: yes
+- hosts: monitoring
+  become: yes
+  gather_facts: yes
+  tasks:
+         - name: 'update'
+           apt:
+            update_cache: yes
 
-         ### - name: 'upgrade'
-           ### apt:
-            ### upgrade: dist
-
-
-         ### - name: 'install dependencies'
-           ### apt:
-             ### name:
-             ### - ca-certificates
-             ### - curl
-             ### - gnupg
-             ### - lsb-release
-
-         ### - name: 'add docker gpg key'
-           ### apt_key:
-            ### url: https://download.docker.com/linux/ubuntu/gpg
-
-         ### - name: 'add repository docker'
-           ### apt_repository:
-             ### repo: deb  https://download.docker.com/linux/ubuntu focal stable
-
-         ### - name: 'install docker engine'
-           ### apt: 
-            ### name:
-             ### - docker-ce
-             ### - docker-ce-cli
-             ### - containerd.io
-             ### - docker-compose-plugin
-
-         ### - name: 'update'
-           ### apt:
-            ### update_cache: yes
-
-         ### - name: 'install docker-compose'
-           ### shell: curl -SL https://github.com/docker/compose/releases/download/v2.6.0/docker-compose-linux-x86_64 -o /usr/local/bin/docker-compose
+         - name: 'upgrade'
+           apt:
+            upgrade: dist
 
 
-         ### - name: 'set permision for docker'
-           ### shell: sudo chmod +x /usr/local/bin/docker-compose
+         - name: 'install dependencies'
+           apt:
+             name:
+             - ca-certificates
+             - curl
+             - gnupg
+             - lsb-release
+
+         - name: 'add docker gpg key'
+           apt_key:
+            url: https://download.docker.com/linux/ubuntu/gpg
+
+         - name: 'add repository docker'
+           apt_repository:
+             repo: deb  https://download.docker.com/linux/ubuntu focal stable
+
+         - name: 'install docker engine'
+           apt: 
+            name:
+             - docker-ce
+             - docker-ce-cli
+             - containerd.io
+             - docker-compose-plugin
+
+         - name: 'update'
+           apt:
+            update_cache: yes
+
+         - name: 'install docker-compose'
+           shell: curl -SL https://github.com/docker/compose/releases/download/v2.6.0/docker-compose-linux-x86_64 -o /usr/local/bin/docker-compose
+
+
+         - name: 'set permision for docker'
+           shell: sudo chmod +x /usr/local/bin/docker-compose
         
-         ### - name: 'docker without sudo'
-           ### shell: sudo usermod -aG docker angga
+         - name: 'docker without sudo'
+           shell: sudo usermod -aG docker angga
 
 ![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/23.png)
 
@@ -162,16 +162,16 @@
 ![](https://github.com/Angga6699/Week-3-Stage-2-Day-1-Dan-Day-2/blob/main/29.png)
 
  global:
- ### scrape_interval: 10s
-### scrape_configs:
- ### - job_name: 'prometheus_metrics'
-   ### scrape_interval: 5s
-   ### static_configs:
-     ### - targets: ['103.55.37.187:9090'] #Localhost:port
- ### - job_name: 'node_exporter_metrics'
-   ### scrape_interval: 5s
-   ### static_configs:  
-     ### - targets: ['103.55.37.187:9100','103.55.37.185:9100'] #Localhost:port
+ scrape_interval: 10s
+scrape_configs:
+ - job_name: 'prometheus_metrics'
+   scrape_interval: 5s
+   static_configs:
+     - targets: ['103.55.37.187:9090'] #Localhost:port
+ - job_name: 'node_exporter_metrics'
+   scrape_interval: 5s
+   static_configs:  
+     - targets: ['103.55.37.187:9100','103.55.37.185:9100'] #Localhost:port
 
 # Membuat ansible-playbook untuk instalasi Node Exporter , Prometheus dan Grafana
 
